@@ -5,7 +5,6 @@ Go to [SteamAppList](https://api.steampowered.com/ISteamApps/GetAppList/v2/) and
 
 If previous versions of this list exist - delete them
 
-#step2
 # Step 2: Get Steam app details
 Go to [SteamAppDetails](https://store.steampowered.com/api/appdetails?appids={app_id})
 
@@ -14,6 +13,5 @@ Where {app_id} - is the id of an app, retrieved from [SteamAppList](#step1)
 And store the resulting json as-is locally.
 If previous versions of this list exist - delete them.
 
-#step3
 # Step 3: Import Steam apps into DB
 TBD
