@@ -1,7 +1,39 @@
-All  
+Here are listed all database tables. 
 
+All data for these tables is imported either from downloaded jsons or is imported directly via web API.
 
-| First Header  | Second Header |
-| ------------- | ------------- |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
+These tables store actual and historical data and are primarily used for views and analytical functions.
+
+# CRUD rules
+1. We do NOT use SQL Delete unless its required for manual fixing (e.g. fuckups)
+2. We use SQL Update only, and ONLY for "closing the old record", thus deeming the record obsolete
+    - Record is deemed obsolete when any attribute of same imported object does not match the record in the corresponding table.
+    - We don't claim the table record obsolete when any attribute of the object has no reference to table column
+3. We use SQL Create each time we need to add new record from json or other API's
+4. We use SQL Read however we like, wherever we like, no restrictions apply
+
+# Global fields
+Each table with data MUST have following attributes.
+All following tables will omit the definition of these fields, but each table would have them.
+
+| Name | Type | Description |
+| ------------- | ------------- | ------------- |
+| hash | TEXT | MD5 hash of the object we import. To get the hash - we hash the whole imported object. Thus we can theoretically find all records, added to this table on a single import procedure |
+| start_date | DATE | Date when record was added to DB. If server is decentralized - use the global UTC date |
+| end_date | DATE | Date when record was deemed obsolete (when a new record about same object is added) |
+
+# All apps
+| Name | Type | Description |
+| ------------- | ------------- | ------------- |
+| app_id | NUMBER | AppId of app in steam, be that a game, dlc, or whatever lunacy they practice |
+| app_type | TEXT | type of an app. For the list of types see [app_types](##app_types) |
+
+***
+# Enums
+Steam data is 'sometimes' unorganized. To ease the access we dedicade some tables to work as enums, listing the recurring objects in others tables and assigning ids to them 
+
+## app_types
+| Name | Type | Description |
+| ------------- | ------------- | ------------- |
+| app_type_id | NUMBER | Id of an app type. Steam does not have one, we assign our own, incrementally |
+| app_type | TEXT | type of an app: game, dlc, etc. |
