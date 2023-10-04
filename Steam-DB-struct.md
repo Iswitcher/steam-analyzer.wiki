@@ -26,7 +26,7 @@ All following tables will omit the definition of these fields, but each table wo
 | Name | Type | Description |
 | ------------- | ------------- | ------------- |
 | app_id | NUMBER | AppId of app in steam, be that a game, dlc, or whatever lunacy they practice |
-| app_type | TEXT | type of an app. For the list of types see [app_types](##app_types) |
+| app_type | TEXT | type of an app. For the list of types see [app_types](#app_types) |
 
 ***
 # Enums
