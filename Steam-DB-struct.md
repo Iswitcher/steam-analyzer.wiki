@@ -32,6 +32,9 @@ The main bulk of data to maintain and update via API. All following analytical m
 | app_type | TEXT | Type of an app. For the list of types see [app_types](#app_types) |
 | is_free | TEXT | Is the game f2p or p2p |
 | app_name | TEXT | Name of the app |
+| is_windows | TEXT | Is the game for Windows |
+| is_linux | TEXT | Is the game for Linux |
+| is_ios | TEXT | Is the game for IOS |
 
 ## app_release_info
 | Name | Type | Description |
@@ -40,6 +43,18 @@ The main bulk of data to maintain and update via API. All following analytical m
 | is_coming_soon | TEXT | Flag "coming soon" for unreleased games |
 | release_date_raw | TEXT | Original string 'date' |
 | release_date | DATE | Parsed date value (whenever we can't determine the month/day - we assume its 1st |
+
+## app_categories
+| Name | Type | Description |
+| ------------- | ------------- | ------------- |
+| app_id  | NUMBER  |  |
+| category_id  | NUMBER  |  |
+
+## app_tags
+| Name | Type | Description |
+| ------------- | ------------- | ------------- |
+| app_id  | NUMBER  |  |
+| tag_id  | NUMBER  |  |
 
 ## developers
 | Name | Type | Description |
@@ -54,6 +69,7 @@ The main bulk of data to maintain and update via API. All following analytical m
 | company_id | NUMBER  |  |
 
 ## app_prices
+If a game/dlc/whatever have a direct buy price - it should be here. Bundle/edition prices goes to other place 
 | Name | Type | Description |
 | ------------- | ------------- | ------------- |
 | app_id  | NUMBER  |  |
@@ -73,6 +89,20 @@ Steam data is 'sometimes' unorganized. To ease the access we dedicade some table
 | ------------- | ------------- | ------------- |
 | app_type_id | NUMBER | Id of an app type. Steam does not have one, we assign our own, incrementally |
 | app_type | TEXT | type of an app: game, dlc, etc. |
+
+## app_categories
+Premade by Steam list of categories, publishers use to define the app in store
+| Name | Type | Description |
+| ------------- | ------------- | ------------- |
+| category_id | NUMBER  | comes from API |
+| category_name | NUMBER  | comes from API |
+
+## app_tags
+User-defined tags, describing a product
+| Name | Type | Description |
+| ------------- | ------------- | ------------- |
+| tag_id | NUMBER  | Incremental id of the tag |
+| tag_name | NUMBER  | comes from API |
 
 ## companies
 Whenever we deal with a new record of developer/publisher - we add him to the list of companies.
