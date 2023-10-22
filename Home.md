@@ -30,7 +30,8 @@ To sum things up, here's the simplified roadmap on things to be done:
 10. Test the solutions for typical user stories
     - Single title research: sale figures, ownership/online charts and competitors
     - Niche finder: cross-match 2/3/4 user tags, look for relevance and ease of entry
-11. Set up concurrent reports (email)
-12. Future? 
+11. Long-term plan: expert system to calibrate math-related data based on imported verified datapoints
+12. Set up concurrent reports (email)
+13. Future? 
 
 Note that roadmap would be elaborated further in relevant wiki pages
