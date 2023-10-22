@@ -7,14 +7,30 @@ This time I am looking to automate this process by producing a background soluti
 I am fully aware about steamdb and other services like them, but using manual web-browsing isn't what I am exited about, not even taking into the consideration a looming survivor's paradox where I see only successfull projects and miss the insight on why the other projects failed.
 
 To sum things up, here's the simplified roadmap on things to be done:
-1. Download and update list of all steam games, dlc's and their data straight from store.steampowered.com
-    - with storing historical data
-    - with downloading extra info, such as price in different currencies, online stats, etc.
-    - with additional data from web store pages, not presented in API, such as reviews, user tags, etc.
-2. Peek into already treaded routes and guides on how to calculate or extrapolate additional data (steamdb, steamspy, you name it)
-3. Transform and import data into db for further analysis
-4. Math, math, math (tbd)
-5. set up a regular passive updater of source data
-6. set up regular reports
 
-Note that each step in the roadmap would be described in relevant wiki page
+1. Go to Steam API and download whatever game info they have:
+    - List of all games
+    - All available game details
+2. Enhance the dataset by downloading other essintials
+    - User-defined tags
+    - Current review count (positive and negative)
+    - Prices and discounts in different currencies
+3. Make the downloader and db structure to support historical data
+4. Create separate space to store manually imported sale figures and ownership info from news and other sources
+5. Create peeking mechanism to selectively sync datapoints from steamdb / vginsights for calibrations
+6. Implement basic math:
+    - Owner estimations
+    - Revenue estimations
+    - Retention
+7. Implement data clusterisation
+    - Unify regional developer/publisher studios under main company
+    - Unify similar tags / genres / categories
+8. Create basic views for most common research cases
+9. Add .csv export for created views
+10. Test the solutions for typical user stories
+    - Single title research: sale figures, ownership/online charts and competitors
+    - Niche finder: cross-match 2/3/4 user tags, look for relevance and ease of entry
+11. Set up concurrent reports (email)
+12. Future? 
+
+Note that roadmap would be elaborated further in relevant wiki pages
