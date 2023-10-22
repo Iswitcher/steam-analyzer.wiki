@@ -50,6 +50,12 @@ The main bulk of data to maintain and update via API. All following analytical m
 | app_id  | NUMBER  |  |
 | category_id  | NUMBER  |  |
 
+## app_genres
+| Name | Type | Description |
+| ------------- | ------------- | ------------- |
+| app_id  | NUMBER  |  |
+| genre_id  | NUMBER  |  |
+
 ## app_tags
 | Name | Type | Description |
 | ------------- | ------------- | ------------- |
@@ -96,6 +102,13 @@ Premade by Steam list of categories, publishers use to define the app in store
 | ------------- | ------------- | ------------- |
 | category_id | NUMBER  | comes from API |
 | category_name | NUMBER  | comes from API |
+
+## app_genres
+Premade by Steam list of genres, publishers use to define the app in store
+| Name | Type | Description |
+| ------------- | ------------- | ------------- |
+| genre_id | NUMBER  | comes from API |
+| genre_name | NUMBER  | comes from API |
 
 ## app_tags
 User-defined tags, describing a product
